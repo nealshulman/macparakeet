@@ -1,0 +1,19 @@
+Tests/MacParakeetTests/ViewModels/DictationRecoveryTests.swift
+  s_516065fae9f928::t_2e89ce1d8182d4 37-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d4626347428a6762e07f6edfb2dbdaeca118ca5f",
+  "prompts": {},
+  "sessions": {
+    "s_516065fae9f928": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29ee0-28bc-7900-8b62-b2629c802c29",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "nealshulman <neal@podpitch.com>"
+    }
+  }
+}
