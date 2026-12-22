@@ -1,0 +1,21 @@
+Sources/MacParakeet/Hotkey/HotkeyManager.swift
+  s_516065fae9f928::t_3b323abf6fd512 465-469,519,1321-1322
+Tests/MacParakeetTests/Hotkey/HotkeyManagerTests.swift
+  s_516065fae9f928::t_9595b6a931de89 309-329
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "937e81b5f173f663e5bd0f2eea1155c1e25d8ef9",
+  "prompts": {},
+  "sessions": {
+    "s_516065fae9f928": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29ee0-28bc-7900-8b62-b2629c802c29",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "nealshulman <neal@podpitch.com>"
+    }
+  }
+}
