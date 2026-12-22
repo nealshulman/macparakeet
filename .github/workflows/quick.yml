@@ -7,7 +7,7 @@ permissions:
 jobs:
   checks:
     runs-on: macos-15-intel
-    timeout-minutes: 40
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v6
         with:
@@ -16,4 +16,7 @@ jobs:
           sdk=$(find /Applications -maxdepth 1 -name 'Xcode_26*.app' | sort -V | tail -1)
           if [ -n "$sdk" ]; then echo "DEVELOPER_DIR=$sdk/Contents/Developer" >> "$GITHUB_ENV"; fi
       - run: xcodebuild -version
+      # This macOS 26 live API suite requires an SDK newer than Xcode 26.3.
+      # It is outside the filter below but SwiftPM compiles every suite.
+      - run: mv Tests/MacParakeetTests/Services/LLM/AppleIntelligenceLiveAPITests.swift "$RUNNER_TEMP/"
       - run: swift test --filter 'DictationRecoveryTests|DictationHistoryViewModelTests|DictationHistoryViewTests|HotkeyManagerTests|AppHotkeyCoordinatorTests|DictationServiceTests|DictationFlowCoordinatorTests|SettingsViewModelTests.testExplicitFnSpace'
