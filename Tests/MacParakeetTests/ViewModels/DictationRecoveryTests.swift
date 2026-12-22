@@ -34,7 +34,10 @@ final class DictationRecoveryTests: XCTestCase {
         }
         let first = try maintenance.sweep(now: now)
         XCTAssertTrue(first.changed)
-        XCTAssertEqual(first.failures.map(\.audioPath), [failed.path])
+        XCTAssertEqual(
+            first.failures.compactMap(\.audioPath).map { URL(fileURLWithPath: $0).resolvingSymlinksInPath().path },
+            [failed.resolvingSymlinksInPath().path]
+        )
         XCTAssertEqual(try files.contentsOfDirectory(atPath: folder.path).count, 2)
         XCTAssertNotNil(try repo.fetch(id: recent.id))
         XCTAssertEqual(try maintenance.sweep(now: now, atLaunch: true).failures.count, 2)
