@@ -462,6 +462,11 @@ public final class HotkeyManager {
         timestampMs: UInt64
     ) -> [HotkeyGestureController.Output] {
         let physicalKeyCode = UInt16(keyCode)
+        // An ignored Escape must not turn a held Fn into a chord. Otherwise
+        // releasing either key takes the non-bare cancellation path.
+        if trigger == .fn, keyCode == 53, activeRecordingMode != nil, !shouldCancelOnEscape() {
+            return []
+        }
         let isPeerKey = claimPeerKeyDown(physicalKeyCode, flags: flags.rawValue)
         if trigger == .fn, Self.isTrackableNonFnKeyCode(physicalKeyCode) {
             releaseObservedKeyCodes.remove(physicalKeyCode)
@@ -511,7 +516,7 @@ public final class HotkeyManager {
         }
         pressedNonFnKeyCodes.remove(physicalKeyCode)
         releaseObservedKeyCodes.insert(physicalKeyCode)
-        if wasPeerKey { return [] }
+        if wasPeerKey || (keyCode == 53 && !shouldCancelOnEscape()) { return [] }
         guard targetModifierGestureIsActive else {
             return interruptPendingPassiveFnWindow()
         }
@@ -1313,7 +1318,8 @@ public final class HotkeyManager {
         // Peer input is exempt only for a take already held; admission stays raw.
         let peerHeld = peerModifierFlags(in: flags, excluding: fnMask)
         let otherModifiers = activeTrackedModifiers.subtracting(fnMask).subtracting(peerHeld)
-        let otherKeys = pressedNonFnKeyCodes.subtracting(claimedPeerKeyCodes)
+        var otherKeys = pressedNonFnKeyCodes.subtracting(claimedPeerKeyCodes)
+        if activeRecordingMode != nil, !shouldCancelOnEscape() { otherKeys.remove(53) }
         return !otherModifiers.isEmpty || !otherKeys.isEmpty
     }
 
