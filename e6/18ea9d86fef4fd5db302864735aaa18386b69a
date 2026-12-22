@@ -1,0 +1,69 @@
+.github/workflows/quick.yml
+  s_516065fae9f928::t_57aca447b7b589 1,33
+Sources/MacParakeet/App/AppEnvironmentConfigurer.swift
+  s_516065fae9f928::t_ccbedc8a4ee7d1 182-194
+Sources/MacParakeet/App/AppHotkeyCoordinator.swift
+  s_516065fae9f928::t_7a5c42191ed9f3 433
+Sources/MacParakeet/App/AppStartupBootstrapper.swift
+  s_516065fae9f928::t_6c7a35e389ae8b 19
+Sources/MacParakeet/App/AppWindowCoordinator.swift
+  s_516065fae9f928::t_d981486b7c89f8 192,210,275
+Sources/MacParakeet/App/DictationFlowCoordinator.swift
+  s_516065fae9f928::t_bf971de321255a 1411
+Sources/MacParakeet/App/MenuBarCoordinator.swift
+  s_516065fae9f928::t_7a5a48eb7ee15b 141,415
+Sources/MacParakeet/AppDelegate.swift
+  s_516065fae9f928::t_e53f826cf083b6 550,890,929,931,1210,1224,1245,1266,1333
+Sources/MacParakeet/BreathWaveIcon.swift
+  s_516065fae9f928::t_b79207194ba369 65
+Sources/MacParakeet/MacParakeetApp.swift
+  s_516065fae9f928::t_0c6448fe17f4be 25
+Sources/MacParakeet/Onboarding/OnboardingWindowController.swift
+  s_516065fae9f928::t_d0daba76103ad3 112,128
+Sources/MacParakeet/Views/History/DictationHistoryView.swift
+  s_516065fae9f928::t_db3561402b12f2 70-75,519-525,634
+Sources/MacParakeet/Views/Onboarding/OnboardingFlowView.swift
+  s_516065fae9f928::t_f26bee4b539cd2 145,518,537,545,554,565,676,771,773,790
+Sources/MacParakeet/Views/Onboarding/OnboardingPracticeStepView.swift
+  s_516065fae9f928::t_6300061d1469ad 159
+Sources/MacParakeet/Views/Settings/SettingsView.swift
+  s_516065fae9f928::t_0d7b1563de747f 716,732,959,965,990,1224-1226,1374,1466,1741,2041,2050,2099,2185,2557,2949,3756,3780,3808,3884,4248
+Sources/MacParakeetCore/Audio/AudioRecorder.swift
+  s_516065fae9f928::t_0030cdd60d6a88 409,826,834
+Sources/MacParakeetCore/Services/Dictation/DictationRecovery.swift
+  s_516065fae9f928::t_7f990d462083ce 1-113
+Sources/MacParakeetCore/Services/Dictation/DictationService.swift
+  s_516065fae9f928::t_d52c4d9c742613 507,1328,1850
+Sources/MacParakeetCore/Services/System/LaunchAtLoginService.swift
+  s_516065fae9f928::t_23b1ac23e0c6d8 22,48,50
+Sources/MacParakeetViewModels/DictationHistoryViewModel.swift
+  s_516065fae9f928::t_141628cf24b161 194,196,387-428,447-448
+Sources/MacParakeetViewModels/SettingsSearchIndex.swift
+  s_516065fae9f928::t_345568beb61ee3 336,912,1089
+Tests/MacParakeetTests/App/AppHotkeyCoordinatorTests.swift
+  s_516065fae9f928::t_5e5f507469f98a 782-793,844
+Tests/MacParakeetTests/ViewModels/DictationRecoveryTests.swift
+  s_516065fae9f928::t_0a6e266e2c9328 1-71
+scripts/dev/run_app.sh
+  s_516065fae9f928::t_bbb8a48bad3532 184,193-194,229,231,233
+scripts/dev/wisprfast-icon.swift
+  s_516065fae9f928::t_33e70d407ff97c 1-70
+spec/contracts/dictation-shortcuts.md
+  s_516065fae9f928::t_dd04dce6fb0f5f 236-245
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e618ea9d86fef4fd5db302864735aaa18386b69a",
+  "prompts": {},
+  "sessions": {
+    "s_516065fae9f928": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29ee0-28bc-7900-8b62-b2629c802c29",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "nealshulman <neal@podpitch.com>"
+    }
+  }
+}
