@@ -1479,7 +1479,7 @@ public final class SettingsViewModel {
         )
         if storedHandsFree == .fnSpace,
            pushToTalk == .defaultPushToTalk {
-            return (.defaultDictation, .defaultPushToTalk, true, false)
+            return (storedHandsFree, pushToTalk, false, false)
         }
         if !storedHandsFree.isDisabled,
            !pushToTalk.isDisabled,

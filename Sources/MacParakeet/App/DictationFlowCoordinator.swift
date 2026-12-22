@@ -916,6 +916,7 @@ final class DictationFlowCoordinator {
                     let rawChars = dictation.rawTranscript.count
                     let cleanChars = dictation.cleanTranscript?.count ?? 0
                     let app = completedDictation.pastedToApp ?? "none"
+                    AudioCaptureDiagnostics.append("dictation_paste_complete generation=\(gen)")
                     self.dictationLog.notice("dictation_completed gen=\(gen) outcome=success rawChars=\(rawChars) cleanChars=\(cleanChars) autoPasted=true pastedToApp=\(app, privacy: .public)")
 
                     guard self.stateMachine.generation == gen else { return }

@@ -181,6 +181,7 @@ if ! binary_has_rpath "$APP_MACOS_BIN" "@executable_path/../Frameworks"; then
   install_name_tool -add_rpath "@executable_path/../Frameworks" "$APP_MACOS_BIN"
 fi
 
+cp "$ROOT_DIR/Assets/AppIcon.icns" "$RESOURCES_DIR/AppIcon.icns"
 cat > "$APP_BUNDLE/Contents/Info.plist" << 'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -189,7 +190,8 @@ cat > "$APP_BUNDLE/Contents/Info.plist" << 'PLIST'
     <key>CFBundleIdentifier</key>
     <string>com.macparakeet.dev</string>
     <key>CFBundleName</key>
-    <string>MacParakeet Dev</string>
+    <string>MacParakeet Quick</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundleExecutable</key>
     <string>MacParakeet</string>
     <key>CFBundleURLTypes</key>
@@ -261,6 +263,9 @@ GIT_COMMIT="$(git -C "$ROOT_DIR" rev-parse --short=12 HEAD 2>/dev/null || echo u
 BUILD_DATE_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 BUILD_SOURCE="dev-run-xcodebuild-$(echo "$CONFIG" | tr '[:upper:]' '[:lower:]')"
 
+if [[ "${1:-}" == "--build-only" ]]; then
+  exit 0
+fi
 echo "[4/5] Launching ${CONFIG} app…"
 open -n "$APP_BUNDLE" --env MACPARAKEET_DEBUG_APP_STATE_DIR="$APP_STATE_DIR" \
   --env MACPARAKEET_GIT_COMMIT="$GIT_COMMIT" \

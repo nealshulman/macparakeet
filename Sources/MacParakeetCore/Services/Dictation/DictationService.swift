@@ -181,9 +181,8 @@ public actor DictationService: DictationServiceProtocol {
         liveTranscriptText
     }
 
-    private var successDisplayWaiter: @Sendable () async -> Void = {
-        try? await Task.sleep(for: .milliseconds(500))
-    }
+    // Leave the success animation to the overlay. Tests can still suspend this transition.
+    private var successDisplayWaiter: @Sendable () async -> Void = {}
 
     func setSuccessDisplayWaiterForTesting(_ waiter: @escaping @Sendable () async -> Void) {
         successDisplayWaiter = waiter

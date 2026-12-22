@@ -3355,15 +3355,15 @@ final class SettingsViewModelTests: XCTestCase {
         )
     }
 
-    func testLegacyFnSpaceDefaultPairMigratesToCombinedDefaultGesture() {
+    func testExplicitFnSpaceAndFnPairSurvivesRelaunch() {
         HotkeyTrigger.fnSpace.save(to: testDefaults)
         HotkeyTrigger.defaultPushToTalk.save(to: testDefaults, defaultsKey: HotkeyTrigger.pushToTalkDefaultsKey)
 
         let vm = SettingsViewModel(defaults: testDefaults)
 
-        XCTAssertEqual(vm.hotkeyTrigger, .defaultDictation)
+        XCTAssertEqual(vm.hotkeyTrigger, .fnSpace)
         XCTAssertEqual(vm.pushToTalkHotkeyTrigger, .defaultPushToTalk)
-        XCTAssertEqual(HotkeyTrigger.current(defaults: testDefaults), .defaultDictation)
+        XCTAssertEqual(HotkeyTrigger.current(defaults: testDefaults), .fnSpace)
         XCTAssertEqual(
             HotkeyTrigger.current(
                 defaults: testDefaults,

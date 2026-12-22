@@ -33,6 +33,7 @@ public final class HotkeyManager {
     private let gestureController: HotkeyGestureController
     private let trigger: HotkeyTrigger
     private let gestureMode: HotkeyGestureController.Mode
+    var dictationSpeed: (() -> DictationSpeed)?
     private let holdToTalkStopTailMs: Int
     private let targetMask: CGEventFlags?
     public let tapThresholdMs: Int
@@ -1433,7 +1434,8 @@ public final class HotkeyManager {
         recordingModeBeforeOutputs: FnKeyStateMachine.RecordingMode?
     ) {
         cancelStopTailTimer()
-        guard recordingModeBeforeOutputs == .holdToTalk, holdToTalkStopTailMs > 0 else {
+        let tailMs = dictationSpeed?().tailMilliseconds ?? holdToTalkStopTailMs
+        guard recordingModeBeforeOutputs == .holdToTalk, tailMs > 0 else {
             AudioCaptureDiagnostics.append(
                 "dictation_hotkey_stop mode=\(diagnosticMode(recordingModeBeforeOutputs)) tail_ms=0"
             )
@@ -1441,7 +1443,6 @@ public final class HotkeyManager {
             return
         }
 
-        let tailMs = holdToTalkStopTailMs
         AudioCaptureDiagnostics.append(
             "dictation_hotkey_stop_tail_scheduled mode=hold_to_talk tail_ms=\(tailMs)"
         )

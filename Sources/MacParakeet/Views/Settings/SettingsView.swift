@@ -81,6 +81,7 @@ private extension SettingsCaptureWorkflow {
 }
 
 struct SettingsView: View {
+    @AppStorage(DictationSpeed.key) private var dictationSpeed = DictationSpeed.balanced
     @Bindable var viewModel: SettingsViewModel
     @Bindable var llmSettingsViewModel: LLMSettingsViewModel
     @Bindable var voiceProfilesViewModel: VoiceProfilesViewModel
@@ -1024,6 +1025,20 @@ struct SettingsView: View {
             icon: "waveform"
         ) {
             VStack(spacing: DesignSystem.Spacing.md) {
+                VStack(alignment: .leading, spacing: DesignSystem.Spacing.sm) {
+                    Text("Push-to-talk speed").font(.headline)
+                    Picker("Push-to-talk speed", selection: $dictationSpeed) {
+                        ForEach(DictationSpeed.allCases, id: \.self) { speed in
+                            Text(speed.rawValue).tag(speed)
+                        }
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.segmented)
+                    Text(dictationSpeed.detail)
+                        .font(DesignSystem.Typography.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Divider()
                 HStack(alignment: .center) {
                     rowText(
                         title: "Push to talk",

@@ -393,6 +393,9 @@ final class AppHotkeyCoordinator {
             holdToTalkStopTailMs: spec.holdToTalkStopTailMs,
             peerTriggers: plan.specs.map(\.trigger).filter { $0 != spec.trigger }
         )
+        if spec.holdToTalkStopTailMs > 0 {
+            manager.dictationSpeed = { DictationSpeed.current() }
+        }
         manager.onStartRecording = { [weak self, weak manager] mode in
             guard let manager else { return }
             guard let self else { manager.resetToIdle(); return }

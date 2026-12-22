@@ -222,3 +222,14 @@ held take. Test disable/relaunch and conflict recording.
   amendment in `spec/adr/009-custom-hotkey.md`.
 - Settings layout and copy changes need none of the above unless they change a
   stable field.
+
+## Quick fork
+
+Settings → Dictation → Push-to-talk speed sets the audio tail at release.
+Instant stops immediately, Balanced (default) keeps 80 ms, and Thoughtful
+keeps 200 ms. Finish speaking before releasing in Instant. All three run
+the same speech and cleanup models. AI formatting remains a separate choice.
+Persistent mode stops immediately. An explicitly saved Fn + Space hands-free
+shortcut paired with Fn survives restart. Successful recognition returns
+without waiting for the overlay. Local audio diagnostics record the paste
+completion timestamp and generation without transcript content.

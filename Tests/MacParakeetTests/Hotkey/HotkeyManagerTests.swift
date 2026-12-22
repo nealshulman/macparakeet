@@ -1923,6 +1923,23 @@ final class HotkeyManagerTests: XCTestCase {
         )
     }
 
+    func testReleaseSpeedUsesCurrentSelectionBeforeStopping() {
+        let manager = HotkeyManager(trigger: .fn, holdToTalkStopTailMs: 200)
+        manager.setPhysicalKeyStateProviderForTesting { _ in false }
+        let defaults = UserDefaults(suiteName: UUID().uuidString)!
+        manager.dictationSpeed = { DictationSpeed.current(defaults) }
+        XCTAssertEqual(DictationSpeed.current(defaults), .balanced)
+        XCTAssertEqual(DictationSpeed.allCases.map(\.tailMilliseconds), [0, 80, 200])
+        defaults.set("Instant", forKey: DictationSpeed.key)
+        var stops = 0
+        manager.onStopRecording = { stops += 1 }
+        manager.onStopPending = { XCTFail("Instant must not schedule a timer") }
+        _ = manager.modifierFlagsChangedOutputsForTesting(flags: [.maskSecondaryFn], timestampMs: 1_000)
+        _ = manager.startupDebounceElapsedForTesting()
+        _ = manager.recoverFromDisabledTapForTesting(flags: [], timestampMs: 1_500)
+        XCTAssertEqual(stops, 1)
+    }
+
     func testStopTailSignalsPendingThenStops() {
         let manager = HotkeyManager(trigger: .fn, holdToTalkStopTailMs: 20)
         manager.setPhysicalKeyStateProviderForTesting { _ in false }
