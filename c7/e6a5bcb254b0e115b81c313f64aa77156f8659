@@ -1,0 +1,41 @@
+.github/workflows/quick.yml
+  s_516065fae9f928::t_58b73b3372df66 1-33
+Sources/MacParakeet/App/AppHotkeyCoordinator.swift
+  s_516065fae9f928::t_6570442ed9f627 396-398
+Sources/MacParakeet/App/DictationFlowCoordinator.swift
+  s_516065fae9f928::t_baace81c35b5f5 919
+Sources/MacParakeet/Hotkey/DictationSpeed.swift
+  s_516065fae9f928::t_437bd9a0670c53 1-29
+Sources/MacParakeet/Hotkey/HotkeyManager.swift
+  s_516065fae9f928::t_6c13af9b4a0941 36,1437-1438
+Sources/MacParakeet/Views/Settings/SettingsView.swift
+  s_516065fae9f928::t_d03cb994c1fa0b 84,1028-1041
+Sources/MacParakeetCore/Services/Dictation/DictationService.swift
+  s_516065fae9f928::t_22c1962a9fad7b 184-185
+Sources/MacParakeetViewModels/SettingsViewModel.swift
+  s_516065fae9f928::t_78f734da5d3834 1482
+Tests/MacParakeetTests/Hotkey/HotkeyManagerTests.swift
+  s_516065fae9f928::t_f812b70a1a2357 1926-1942
+Tests/MacParakeetTests/ViewModels/SettingsViewModelTests.swift
+  s_516065fae9f928::t_5a6e8e10b3d343 3358,3364,3366
+scripts/dev/run_app.sh
+  s_516065fae9f928::t_64204292aa9c87 184,193-194,266-268
+spec/contracts/dictation-shortcuts.md
+  s_516065fae9f928::t_6fca917849de08 225-235
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c7e6a5bcb254b0e115b81c313f64aa77156f8659",
+  "prompts": {},
+  "sessions": {
+    "s_516065fae9f928": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29ee0-28bc-7900-8b62-b2629c802c29",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "nealshulman <neal@podpitch.com>"
+    }
+  }
+}
