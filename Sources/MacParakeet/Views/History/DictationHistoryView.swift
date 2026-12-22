@@ -67,6 +67,12 @@ struct DictationHistoryView: View {
         HStack {
             DictationSubTabPicker(selection: $viewModel.selectedSubTab)
             Spacer()
+            if viewModel.selectedSubTab == .history {
+                Label("Last 24 hours", systemImage: "clock.arrow.circlepath")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .help("Audio and text expire 24 hours after recording. Save a copy to keep it longer.")
+            }
         }
         .padding(.horizontal, DesignSystem.Spacing.lg)
         .padding(.top, DesignSystem.Spacing.md)
@@ -510,12 +516,13 @@ struct DictationCardRow: View {
                     }
 
                     if !isFailed {
-                        CardActionButton(
-                            icon: isCopied ? "checkmark" : "doc.on.clipboard",
-                            color: isCopied ? DesignSystem.Colors.successGreen : .secondary,
-                            help: isCopied ? "Copied" : "Copy dictation",
-                            action: { onCopy() }
-                        )
+                        Button(action: onCopy) {
+                            Label(isCopied ? "Copied" : "Copy", systemImage: isCopied ? "checkmark" : "doc.on.doc")
+                                .font(.callout.weight(.medium))
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+                        .help("Copy the full transcript")
                         .animation(DesignSystem.Animation.hoverTransition, value: isCopied)
                     }
 
@@ -624,7 +631,7 @@ struct DictationCardRow: View {
                 Text(
                     dictation.audioPath == nil
                         ? "Transcription failed. The recording is no longer available."
-                        : "Transcription failed. The recording is saved."
+                        : "Recording saved. WisprFast will retry automatically."
                 )
                 .font(DesignSystem.Typography.body)
                 .foregroundStyle(.secondary)

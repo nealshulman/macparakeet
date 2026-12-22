@@ -1,4 +1,4 @@
-name: MacParakeet Quick
+name: WisprFast
 on:
   push:
     branches: [codex/quick-dictation]
@@ -30,4 +30,4 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - run: swift test --filter 'HotkeyManagerTests|AppHotkeyCoordinatorTests|DictationServiceTests|DictationFlowCoordinatorTests|SettingsViewModelTests.testExplicitFnSpace'
+      - run: swift test --filter 'DictationRecoveryTests|DictationHistoryViewModelTests|DictationHistoryViewTests|HotkeyManagerTests|AppHotkeyCoordinatorTests|DictationServiceTests|DictationFlowCoordinatorTests|SettingsViewModelTests.testExplicitFnSpace'

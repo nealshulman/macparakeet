@@ -16,6 +16,7 @@ final class AppStartupBootstrapper {
             let dictationRepo = DictationRepository(dbQueue: manager.dbQueue)
             _ = try? dictationRepo.deleteEmpty()
             try? dictationRepo.clearMissingAudioPaths()
+            _ = try? DictationRecovery(repo: dictationRepo).sweep(atLaunch: true)
 
             try Task.checkCancellation()
             return manager

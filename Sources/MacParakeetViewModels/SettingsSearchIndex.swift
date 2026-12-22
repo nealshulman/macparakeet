@@ -333,7 +333,7 @@ public enum SettingsSearchIndex {
         SettingsSearchEntry(
             id: "dictation.escape.cancel",
             tab: .capture,
-            title: "Escape cancels dictation",
+            title: "Escape keeps recording",
             subtitle: "in Dictation",
             keywords: [
                 "escape", "esc", "cancel", "ignore escape", "safari", "fullscreen",
@@ -909,7 +909,7 @@ public enum SettingsSearchIndex {
             id: "system.startup",
             tab: .system,
             title: "Startup",
-            subtitle: "How MacParakeet starts and where it appears on your Mac.",
+            subtitle: "How WisprFast starts and where it appears on your Mac.",
             keywords: [
                 "launch at login", "login items", "menu bar", "menu bar icon", "hide menu bar icon",
                 "status icon", "menu bar only", "startup", "boot", "auto launch",
@@ -1086,7 +1086,7 @@ public enum SettingsSearchIndex {
         SettingsSearchEntry(
             id: "system.privacy.telemetry",
             tab: .system,
-            title: "Help improve MacParakeet",
+            title: "Help improve WisprFast",
             subtitle: "in Privacy",
             keywords: [
                 "telemetry", "usage statistics", "analytics", "opt out", "anonymous", "tracking",

@@ -233,3 +233,13 @@ Persistent mode stops immediately. An explicitly saved Fn + Space hands-free
 shortcut paired with Fn survives restart. Successful recognition returns
 without waiting for the overlay. Local audio diagnostics record the paste
 completion timestamp and generation without transcript content.
+
+### WisprFast recovery
+
+In WisprFast Escape passes through during a dictation. The explicit cancel
+control still works. With audio and history enabled, microphone recordings
+stay in local Dictations for 24 hours. A canceled take is transcribed locally
+without automatic insertion when preservation is enabled. Startup checks
+unfinished WAV files before accepting a new take. Maintenance removes expired
+audio and entries and retries saved failures while the app is idle. A retry
+updates the original row, retains its creation time and never triggers paste.

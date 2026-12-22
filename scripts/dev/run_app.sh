@@ -181,7 +181,7 @@ if ! binary_has_rpath "$APP_MACOS_BIN" "@executable_path/../Frameworks"; then
   install_name_tool -add_rpath "@executable_path/../Frameworks" "$APP_MACOS_BIN"
 fi
 
-cp "$ROOT_DIR/Assets/AppIcon.icns" "$RESOURCES_DIR/AppIcon.icns"
+cp "$ROOT_DIR/Assets/WisprFast.icns" "$RESOURCES_DIR/AppIcon.icns"
 cat > "$APP_BUNDLE/Contents/Info.plist" << 'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -190,7 +190,8 @@ cat > "$APP_BUNDLE/Contents/Info.plist" << 'PLIST'
     <key>CFBundleIdentifier</key>
     <string>com.macparakeet.dev</string>
     <key>CFBundleName</key>
-    <string>MacParakeet Quick</string>
+    <string>WisprFast</string>
+    <key>CFBundleDisplayName</key><string>WisprFast</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundleExecutable</key>
     <string>MacParakeet</string>
@@ -225,11 +226,11 @@ cat > "$APP_BUNDLE/Contents/Info.plist" << 'PLIST'
         </dict>
     </dict>
     <key>NSMicrophoneUsageDescription</key>
-    <string>MacParakeet needs microphone access for voice dictation.</string>
+    <string>WisprFast needs microphone access for voice dictation.</string>
     <key>NSAudioCaptureUsageDescription</key>
-    <string>MacParakeet needs system audio recording access for meeting recording.</string>
+    <string>WisprFast needs system audio recording access for meeting recording.</string>
     <key>NSCalendarsFullAccessUsageDescription</key>
-    <string>MacParakeet reads your calendar so it can remind you before a meeting starts and (optionally) begin recording for you. Events stay on your Mac.</string>
+    <string>WisprFast reads your calendar so it can remind you before a meeting starts and (optionally) begin recording for you. Events stay on your Mac.</string>
 </dict>
 </plist>
 PLIST

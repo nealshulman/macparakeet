@@ -504,7 +504,7 @@ public actor DictationService: DictationServiceProtocol {
                     processorIsRecording,
                     let audioURL = try? await audioProcessor.stopCapture()
                 {
-                    try? FileManager.default.removeItem(at: audioURL)
+                    DictationRecovery.finishUnclaimed(audioURL)
                 }
                 if activeSessionID == requestedSessionID {
                     recordingStartedAt = nil
@@ -1325,7 +1325,7 @@ public actor DictationService: DictationServiceProtocol {
         AudioCaptureDiagnostics.append(
             "dictation_transcribe_skipped problem=\(problem.rawValue) input_buffers=\(captureHealth.inputBufferCount) non_silent_buffers=\(captureHealth.nonSilentBufferCount) max_level=\(String(format: "%.3f", captureHealth.maxAudioLevel))"
         )
-        try? FileManager.default.removeItem(at: audioURL)
+        DictationRecovery.finishUnclaimed(audioURL)
         throw AudioProcessorError.inputUnavailable(problem)
     }
 
@@ -1847,7 +1847,7 @@ public actor DictationService: DictationServiceProtocol {
         var audioConsumed = false
         defer {
             if !audioConsumed {
-                try? FileManager.default.removeItem(at: audioURL)
+                DictationRecovery.finishUnclaimed(audioURL)
             }
         }
 

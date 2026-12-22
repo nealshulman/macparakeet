@@ -179,6 +179,19 @@ final class AppEnvironmentConfigurer {
             meetingRecoveryService: env.meetingRecordingRecoveryService,
             sharedMicStream: env.sharedMicStream
         )
+        if !UserDefaults.standard.bool(forKey: "wisprFastLoginConfigured") {
+            settingsViewModel.launchAtLogin = true
+            if settingsViewModel.launchAtLogin {
+                UserDefaults.standard.set(true, forKey: "wisprFastLoginConfigured")
+            }
+        }
+        historyViewModel.startRecovery { [weak dictationService] in
+            guard let dictationService else { return false }
+            switch await dictationService.state {
+            case .idle, .success, .error: return true
+            default: return false
+            }
+        }
         settingsViewModel.onRecoverPendingMeetingRecordings = callbacks.onRecoverPendingMeetingRecordings
         // Weakly capture the long-lived shared pill VM (not this configurer) so
         // clear-meeting-audio can tell when a session is mid-flight.

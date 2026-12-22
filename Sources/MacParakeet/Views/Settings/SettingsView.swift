@@ -713,7 +713,7 @@ struct SettingsView: View {
     private var appearanceCard: some View {
         settingsCard(
             title: "Appearance",
-            subtitle: "Choose how MacParakeet looks across app windows.",
+            subtitle: "Choose how WisprFast looks across app windows.",
             icon: "circle.lefthalf.filled"
         ) {
             VStack(spacing: DesignSystem.Spacing.md) {
@@ -729,7 +729,7 @@ struct SettingsView: View {
                     .labelsHidden()
                     .pickerStyle(.segmented)
                     .frame(width: 260)
-                    .accessibilityHint("Choose whether MacParakeet follows macOS or uses a fixed light or dark appearance.")
+                    .accessibilityHint("Choose whether WisprFast follows macOS or uses a fixed light or dark appearance.")
                 }
 
                 Divider()
@@ -956,13 +956,13 @@ struct SettingsView: View {
     private var startupCard: some View {
         settingsCard(
             title: "Startup",
-            subtitle: "How MacParakeet starts and where it appears on your Mac.",
+            subtitle: "How WisprFast starts and where it appears on your Mac.",
             icon: "power"
         ) {
             VStack(spacing: DesignSystem.Spacing.md) {
                 settingsToggleRow(
                     title: "Launch at login",
-                    detail: "Start MacParakeet automatically when you sign in.",
+                    detail: "Start WisprFast automatically when you sign in.",
                     isOn: $viewModel.launchAtLogin
                 )
 
@@ -987,7 +987,7 @@ struct SettingsView: View {
 
                 settingsToggleRow(
                     title: "Hide menu bar icon",
-                    detail: "Remove MacParakeet from the menu bar. The Dock icon stays available.",
+                    detail: "Remove WisprFast from the menu bar. The Dock icon stays available.",
                     isOn: Binding(
                         get: { !viewModel.showMenuBarIcon },
                         set: { viewModel.setMenuBarIconHidden($0) }
@@ -1221,10 +1221,9 @@ struct SettingsView: View {
 
                 Divider()
 
-                settingsToggleRow(
-                    title: "Escape cancels dictation",
-                    detail: "Press Escape to cancel a dictation in progress. Turn this off if another app needs Escape while you dictate.",
-                    isOn: $viewModel.escapeCancelsDictation
+                rowText(
+                    title: "Escape keeps recording",
+                    detail: "Escape goes to the active app. Use the cancel button on the recording overlay to discard a take."
                 )
 
                 Divider()
@@ -1372,7 +1371,7 @@ struct SettingsView: View {
 
                 settingsToggleRow(
                     title: "Open app when meeting ends",
-                    detail: "Brings MacParakeet forward showing the transcript when a recording finishes. Turn this off to keep working — the meeting saves to your library in the background.",
+                    detail: "Brings WisprFast forward showing the transcript when a recording finishes. Turn this off to keep working — the meeting saves to your library in the background.",
                     isOn: $viewModel.openAppAfterMeetingEnd
                 )
 
@@ -1464,7 +1463,7 @@ struct SettingsView: View {
 
                 settingsToggleRow(
                     title: "Also save meetings to a folder",
-                    detail: "MacParakeet always keeps the complete meeting in its library. Turn this on to also save a copy, in the format you choose, to a folder.",
+                    detail: "WisprFast always keeps the complete meeting in its library. Turn this on to also save a copy, in the format you choose, to a folder.",
                     isOn: $viewModel.meetingAutoSave
                 )
 
@@ -1739,7 +1738,7 @@ struct SettingsView: View {
 
                 settingsToggleRow(
                     title: "Notify when transcription finishes",
-                    detail: "Plays a sound when a file, URL, or batch transcription finishes, and shows a notification when MacParakeet is in the background.",
+                    detail: "Plays a sound when a file, URL, or batch transcription finishes, and shows a notification when WisprFast is in the background.",
                     isOn: $viewModel.notifyOnTranscriptionComplete
                 )
 
@@ -2039,7 +2038,7 @@ struct SettingsView: View {
             VStack(spacing: DesignSystem.Spacing.md) {
                 settingsToggleRow(
                     title: "Save dictation history",
-                    detail: "When off, dictations are still pasted but not saved to History. Voice stats are still counted.",
+                    detail: "Keep local transcripts for 24 hours. Older recordings and text are removed while WisprFast runs or at next launch.",
                     isOn: $viewModel.saveDictationHistory
                 )
 
@@ -2048,8 +2047,7 @@ struct SettingsView: View {
                 settingsToggleRow(
                     title: "Save audio recordings",
                     detail:
-                        "Keeps each dictation's audio in History. A dictation that fails to transcribe "
-                        + "always keeps its recording so you can retry.",
+                        "Keep audio for 24 hours. Failed recordings retry automatically without pasting again.",
                     isOn: $viewModel.saveAudioRecordings
                 )
 
@@ -2098,7 +2096,7 @@ struct SettingsView: View {
             HStack(alignment: .center, spacing: DesignSystem.Spacing.md) {
                 rowText(
                     title: "Meeting audio retention",
-                    detail: "Choose how long MacParakeet keeps meeting audio after the transcript is saved."
+                    detail: "Choose how long WisprFast keeps meeting audio after the transcript is saved."
                 )
                 Spacer(minLength: DesignSystem.Spacing.md)
                 Picker("Meeting audio retention", selection: meetingAudioRetentionModeBinding) {
@@ -2184,7 +2182,7 @@ struct SettingsView: View {
         case .keepForever:
             return ""
         case .deleteAfterDays(let days):
-            return "MacParakeet will remove saved meeting audio older than \(MeetingAudioRetention.normalizedDeleteAfterDays(days)) days. Transcripts, notes, AI results, and chats stay, but those meetings can no longer be played back, retranscribed, or analyzed for speakers."
+            return "WisprFast will remove saved meeting audio older than \(MeetingAudioRetention.normalizedDeleteAfterDays(days)) days. Transcripts, notes, AI results, and chats stay, but those meetings can no longer be played back, retranscribed, or analyzed for speakers."
         case .deleteImmediately:
             return "New meetings will not keep audio once their transcript is saved. Audio from past meetings is kept. Transcripts, notes, AI results, and chats stay, but new meetings can no longer be played back, retranscribed, or analyzed for speakers."
         }
@@ -2556,7 +2554,7 @@ struct SettingsView: View {
             DisclosureGroup(isExpanded: $advancedTranscriptionExpanded) {
                 VStack(alignment: .leading, spacing: DesignSystem.Spacing.sm) {
                     Text(
-                        "MacParakeet uses your selected speech engine for everything by default. "
+                        "WisprFast uses your selected speech engine for everything by default. "
                             + "You can choose another engine for completed meeting recordings, files, media, and URLs—for example, for higher accuracy or broader language support when a longer wait is okay."
                     )
                     .font(DesignSystem.Typography.caption)
@@ -2948,7 +2946,7 @@ struct SettingsView: View {
                             title: "Not applied yet",
                             detail: viewModel.isMeetingRecordingActive
                                 ? "Finish the meeting recording, then relaunch to apply."
-                                : "Your change is saved but takes effect after MacParakeet relaunches."
+                                : "Your change is saved but takes effect after WisprFast relaunches."
                         )
                         Spacer(minLength: DesignSystem.Spacing.md)
                         Button(coherePolicyRelaunchInFlight ? "Relaunching..." : "Relaunch to apply") {
@@ -3755,7 +3753,7 @@ struct SettingsView: View {
                         && !viewModel.screenRecordingGranted
                     permissionStatusRow(
                         title: "Screen & System Audio",
-                        detail: "Meetings that include other people's audio. MacParakeet does not record your screen."
+                        detail: "Meetings that include other people's audio. WisprFast does not record your screen."
                     ) {
                         if needsScreenRecordingAction {
                             permissionLink("Allow") {
@@ -3779,7 +3777,7 @@ struct SettingsView: View {
         ) {
             VStack(alignment: .leading, spacing: DesignSystem.Spacing.sm) {
                 settingsToggleRow(
-                    title: "Help improve MacParakeet",
+                    title: "Help improve WisprFast",
                     detail: "Send non-identifying usage statistics like feature popularity and performance metrics. No personal data is collected.",
                     isOn: $viewModel.telemetryEnabled
                 )
@@ -3807,7 +3805,7 @@ struct SettingsView: View {
     private var updatesCard: some View {
         settingsCard(
             title: "Updates",
-            subtitle: "Keep MacParakeet up to date.",
+            subtitle: "Keep WisprFast up to date.",
             icon: "arrow.triangle.2.circlepath"
         ) {
             VStack(alignment: .leading, spacing: DesignSystem.Spacing.sm) {
@@ -3883,7 +3881,7 @@ struct SettingsView: View {
                         .opacity(0.6)
 
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("MacParakeet \(identity.version) (\(identity.buildNumber))")
+                        Text("WisprFast \(identity.version) (\(identity.buildNumber))")
                             .font(DesignSystem.Typography.body)
                         Text("Fast, private, local-first voice for Mac")
                             .font(DesignSystem.Typography.caption)
@@ -4247,7 +4245,7 @@ struct SettingsView: View {
 
     private func buildIdentityReport(_ identity: BuildIdentity) -> String {
         [
-            "MacParakeet Build Identity",
+            "WisprFast Build Identity",
             "Version: \(identity.version)",
             "Build: \(identity.buildNumber)",
             "Source: \(identity.buildSource)",

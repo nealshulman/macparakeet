@@ -19,7 +19,7 @@ public enum LaunchAtLoginStatus: Equatable, Sendable {
     public var detailText: String {
         switch self {
         case .enabled:
-            return "MacParakeet will open automatically when you sign in."
+            return "WisprFast will open automatically when you sign in."
         case .disabled:
             return ""
         case .requiresApproval:
@@ -45,9 +45,9 @@ public enum LaunchAtLoginError: Error, LocalizedError, Equatable {
         case .requiresApproval:
             return "macOS requires approval in System Settings > General > Login Items."
         case .invalidSignature:
-            return "Launch at login requires a properly signed MacParakeet app."
+            return "Launch at login requires a properly signed WisprFast app."
         case .deniedByUser:
-            return "macOS blocked launch at login. Enable MacParakeet in System Settings > General > Login Items."
+            return "macOS blocked launch at login. Enable WisprFast in System Settings > General > Login Items."
         case .serviceUnavailable:
             return "Launch at login is temporarily unavailable. Try again in a moment."
         case .operationFailed(let message):

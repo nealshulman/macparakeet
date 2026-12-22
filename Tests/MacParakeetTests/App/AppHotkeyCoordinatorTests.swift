@@ -779,6 +779,18 @@ final class AppHotkeyCoordinatorTests: XCTestCase {
         XCTAssertEqual(conflicts, [vm.alternatePushToTalkHotkeyTrigger])
     }
 
+    func testWisprFastEscapeLeavesRecordingActive() {
+        let coordinator = makeCoordinator(settingsViewModel: makeViewModel(), onHotkeyConflict: { _, _ in })
+        let plan = AppHotkeyCoordinator.dictationHotkeyPlan(handsFree: .disabled, pushToTalk: .fn)
+        XCTAssertFalse(plan.specs.isEmpty)
+        for spec in plan.specs {
+            let manager = coordinator.makeDictationHotkeyManager(spec: spec, in: plan)
+            XCTAssertFalse(manager.shouldCancelOnEscape())
+            manager.resumeRecording(mode: .persistent)
+            XCTAssertTrue(manager.modifierKeyDownOutputsForTesting(keyCode: 53, timestampMs: 1_000).isEmpty)
+        }
+    }
+
     func testOneEscapeDispatchesOneCancellationAcrossManagersInEitherOrder() {
         for reverse in [false, true] {
             let coordinator = makeCoordinator(settingsViewModel: makeViewModel(), onHotkeyConflict: { _, _ in })
@@ -829,7 +841,7 @@ final class AppHotkeyCoordinatorTests: XCTestCase {
             let manager = coordinator.makeDictationHotkeyManager(spec: spec, in: plan)
             manager.setPhysicalKeyStateProviderForTesting { _ in false }
             manager.setPhysicalFlagsProviderForTesting { [] }
-            // Coordinator-built managers read the host's Escape preference.
+            // Exercise the upstream optional cancel behavior independently of WisprFast.
             manager.shouldCancelOnEscape = { true }
             return manager
         }

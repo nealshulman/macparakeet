@@ -191,9 +191,9 @@ public final class DictationHistoryViewModel {
         let dictations: [Dictation]
         do {
             if searchText.isEmpty {
-                dictations = try repo.fetchAll(limit: 200)
+                dictations = try repo.fetchAll(limit: nil)
             } else {
-                dictations = try repo.search(query: searchText, limit: 200)
+                dictations = try repo.search(query: searchText, limit: nil)
             }
         } catch {
             logger.error("Failed to load dictations: \(error.localizedDescription)")
@@ -384,6 +384,48 @@ public final class DictationHistoryViewModel {
         retryFailedDictation != nil && dictation.status == .error && dictation.audioPath != nil
     }
 
+    private var recoveryTask: Task<Void, Never>?
+    private var retryAttempts: [UUID: Int] = [:]
+    private var retryAfter: [UUID: Date] = [:]
+
+    public func startRecovery(canRetry: @escaping @Sendable () async -> Bool) {
+        recoveryTask?.cancel()
+        guard let repo = dictationRepo else { return }
+        let recovery = DictationRecovery(repo: repo)
+        recoveryTask = Task { [weak self] in
+            while !Task.isCancelled {
+                do {
+                    try await Task.sleep(for: .seconds(5))
+                    guard let self else { return }
+                    let sweep = try await Task.detached(priority: .utility) { try recovery.sweep() }.value
+                    if sweep.changed {
+                        self.loadDictations()
+                        if self.playingDictation == nil, self.playingDictationId != nil { self.stopPlayback() }
+                    }
+                    if await canRetry() { self.retryNext(sweep.failures, now: Date()) }
+                } catch is CancellationError {
+                    return
+                } catch {
+                    self?.logger.error("History maintenance failed. Will retry.")
+                }
+            }
+        }
+    }
+
+    func retryNext(_ failures: [Dictation], now: Date) {
+        let pending = Set(failures.map(\.id))
+        retryAttempts = retryAttempts.filter { pending.contains($0.key) }
+        retryAfter = retryAfter.filter { pending.contains($0.key) }
+        guard retryingDictationIDs.isEmpty else { return }
+        let ready = failures.filter {
+            let due = retryAfter[$0.id] ?? $0.updatedAt.addingTimeInterval(DictationRecovery.retryDelay(after: 0))
+            return now >= due && now.timeIntervalSince($0.createdAt) < DictationRecovery.lifetime
+        }
+        if let take = ready.min(by: { $0.updatedAt < $1.updatedAt }) {
+            retryTranscription(for: take)
+        }
+    }
+
     public func retryTranscription(for dictation: Dictation) {
         guard canRetryTranscription(for: dictation),
             let retryFailedDictation,
@@ -402,6 +444,8 @@ public final class DictationHistoryViewModel {
                 // The service stores the new error on the row for display.
                 logger.error("Failed to retry dictation \(id): \(error.localizedDescription)")
             }
+            retryAttempts[id, default: 0] += 1
+            retryAfter[id] = Date().addingTimeInterval(DictationRecovery.retryDelay(after: retryAttempts[id] ?? 1))
             retryingDictationIDs.remove(id)
             loadDictations()
         }

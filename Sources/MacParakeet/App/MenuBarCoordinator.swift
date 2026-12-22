@@ -138,7 +138,7 @@ final class MenuBarCoordinator: NSObject, NSMenuDelegate {
     private static var appDisplayName: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
             ?? Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String
-            ?? "MacParakeet"
+            ?? "WisprFast"
     }
 
     private func makeMenuItem(title: String, action: Selector, key: String) -> NSMenuItem {
@@ -412,6 +412,7 @@ final class MenuBarCoordinator: NSObject, NSMenuDelegate {
         )
         openItem.target = self
         menu.addItem(openItem)
+        menu.addItem(makeMenuItem(title: "Recordings · Last 24 Hours", action: #selector(showDictations), key: ""))
 
         if AppFeatures.meetingRecordingEnabled {
             let meetingsItem = NSMenuItem(

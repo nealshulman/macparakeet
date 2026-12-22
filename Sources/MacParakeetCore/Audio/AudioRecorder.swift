@@ -406,7 +406,7 @@ public actor AudioRecorder {
         if !FileManager.default.fileExists(atPath: tempDir.path) {
             try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
         }
-        let url = tempDir.appendingPathComponent("\(UUID().uuidString).wav")
+        let url = DictationRecovery.captureURL() ?? tempDir.appendingPathComponent("\(UUID().uuidString).wav")
         let file = try AVAudioFile(forWriting: url, settings: outputFormat.settings)
 
         // Reset per-session counters before subscribing — the buffer handler
@@ -823,7 +823,7 @@ public actor AudioRecorder {
             "dictation_capture_stop sample_count=\(sampleCount) effective_sample_count=\(effectiveSampleCount) duration_s=\(String(format: "%.3f", duration)) wall_duration_s=\(String(format: "%.3f", wallDuration)) file_bytes=\(fileBytes.map(String.init) ?? "unknown") input_buffers=\(metrics.inputBufferCount) output_buffers=\(metrics.outputBufferCount) input_frames=\(metrics.inputFrameCount) max_rms=\(String(format: "%.6f", metrics.maxRMS)) max_level=\(String(format: "%.3f", metrics.maxAudioLevel)) non_silent_buffers=\(metrics.nonSilentBufferCount) missing_float_buffers=\(metrics.missingFloatChannelDataBufferCount) invalid_format_buffers=\(metrics.invalidFormatBufferCount) no_buffer_timeout=\(metrics.noBufferTimeoutFired)"
         )
         if let problem = health.terminalProblem {
-            try? FileManager.default.removeItem(at: url)
+            DictationRecovery.finishUnclaimed(url)
             AudioCaptureDiagnostics.append(
                 "dictation_capture_unavailable problem=\(problem.rawValue) sample_count=\(effectiveSampleCount) input_buffers=\(metrics.inputBufferCount) non_silent_buffers=\(metrics.nonSilentBufferCount) max_level=\(String(format: "%.3f", metrics.maxAudioLevel))"
             )
@@ -831,8 +831,7 @@ public actor AudioRecorder {
             throw AudioProcessorError.inputUnavailable(problem)
         }
         guard effectiveSampleCount >= Self.minimumSamples else {
-            // Clean up the too-short file
-            try? FileManager.default.removeItem(at: url)
+            DictationRecovery.finishUnclaimed(url)
             let discardField = discardFrames > 0 ? " discarded_preroll_frames=\(discardFrames)" : ""
             AudioCaptureDiagnostics.append(
                 "dictation_capture_insufficient sample_count=\(effectiveSampleCount) required=\(Self.minimumSamples)\(discardField)"
