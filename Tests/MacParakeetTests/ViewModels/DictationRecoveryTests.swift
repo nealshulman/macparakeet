@@ -5,13 +5,16 @@ import XCTest
 final class DictationRecoveryTests: XCTestCase {
     func testExpiryAndLaunchRecovery() throws {
         let files = FileManager.default
-        let folder = files.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        // Directory enumeration resolves the /var alias to /private/var.
+        let folder = files.temporaryDirectory.resolvingSymlinksInPath()
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
         try files.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? files.removeItem(at: folder) }
         let manager = try DatabaseManager()
         let repo = DictationRepository(dbQueue: manager.dbQueue)
         let maintenance = DictationRecovery(repo: repo, folder: folder)
-        let now = Date()
+        // An exact second round-trips through SQLite at the 24-hour boundary.
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
         for state: Dictation.DictationStatus in [.completed, .cancelled, .error] {
             let url = folder.appendingPathComponent(UUID().uuidString + ".wav")
             try Data("old".utf8).write(to: url)
@@ -27,6 +30,7 @@ final class DictationRecoveryTests: XCTestCase {
         let failed = folder.appendingPathComponent("retry-\(UUID().uuidString).wav")
         for url in [interrupted, failed] {
             try Data("damaged".utf8).write(to: url)
+            try files.setAttributes([.modificationDate: now], ofItemAtPath: url.path)
         }
         let first = try maintenance.sweep(now: now)
         XCTAssertTrue(first.changed)
