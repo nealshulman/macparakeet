@@ -1,12 +1,12 @@
 name: WisprFast
 on:
   push:
-    branches: [codex/wisprfast-build]
+    branches: [codex/wisprfast-checks]
 permissions:
   contents: read
 jobs:
-  build:
-    runs-on: macos-15
+  checks:
+    runs-on: macos-15-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v6
@@ -16,15 +16,4 @@ jobs:
           sdk=$(find /Applications -maxdepth 1 -name 'Xcode_26*.app' | sort -V | tail -1)
           if [ -n "$sdk" ]; then echo "DEVELOPER_DIR=$sdk/Contents/Developer" >> "$GITHUB_ENV"; fi
       - run: xcodebuild -version
-      - run: MACPARAKEET_CONFIG=Release MACPARAKEET_CODESIGN_IDENTITY=- bash scripts/dev/run_app.sh --build-only
-      - run: |
-          app=.build/xcode-dev/Build/Products/Release/MacParakeet-Dev.app
-          codesign --verify --deep --strict "$app"
-          ditto -c -k --keepParent "$app" Quick.zip
-          shasum -a 256 Quick.zip
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Quick
-          path: Quick.zip
-          retention-days: 3
       - run: swift test --filter 'DictationRecoveryTests|DictationHistoryViewModelTests|DictationHistoryViewTests|HotkeyManagerTests|AppHotkeyCoordinatorTests|DictationServiceTests|DictationFlowCoordinatorTests|SettingsViewModelTests.testExplicitFnSpace'
