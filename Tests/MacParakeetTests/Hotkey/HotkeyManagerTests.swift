@@ -306,6 +306,27 @@ final class HotkeyManagerTests: XCTestCase {
         XCTAssertFalse(cancelled.shouldSwallow)
     }
 
+    func testEscapeDownAndUpNeverInterruptHeldFnInEitherReleaseOrder() {
+        for releaseFnFirst in [false, true] {
+            let manager = makeManager(trigger: .fn, gestureMode: .holdOnly)
+            manager.shouldCancelOnEscape = { false }
+            _ = manager.modifierFlagsChangedOutputsForTesting(flags: [.maskSecondaryFn], timestampMs: 1_000)
+            XCTAssertEqual(manager.startupDebounceElapsedForTesting(), [.startRecording(mode: .holdToTalk)])
+            for time: UInt64 in [1_200, 1_230] {
+                XCTAssertEqual(manager.modifierKeyDownOutputsForTesting(keyCode: 53, timestampMs: time), [])
+            }
+            if !releaseFnFirst {
+                XCTAssertEqual(manager.modifierKeyUpOutputsForTesting(keyCode: 53, timestampMs: 1_250), [])
+            }
+            let release = manager.modifierFlagsChangedOutputsForTesting(flags: [], timestampMs: 1_300)
+            XCTAssertTrue(release.contains(.stopRecording))
+            XCTAssertFalse(release.contains(.cancelRecording))
+            if releaseFnFirst {
+                XCTAssertEqual(manager.modifierKeyUpOutputsForTesting(keyCode: 53, timestampMs: 1_350), [])
+            }
+        }
+    }
+
     func testEscapeClearsPendingHoldWhenCancelSettingIsOff() {
         let manager = makeManager(trigger: .fn, gestureMode: .holdOnly)
         manager.shouldCancelOnEscape = { false }
