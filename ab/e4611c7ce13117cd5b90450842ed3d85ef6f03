@@ -1,0 +1,19 @@
+.github/workflows/quick.yml
+  s_8f23321549a19b::t_b5aef09d60196f 10,19-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "abe4611c7ce13117cd5b90450842ed3d85ef6f03",
+  "prompts": {},
+  "sessions": {
+    "s_8f23321549a19b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a289f0-8fe5-7402-b372-36bba9dde986",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "nealshulman <neal@podpitch.com>"
+    }
+  }
+}
